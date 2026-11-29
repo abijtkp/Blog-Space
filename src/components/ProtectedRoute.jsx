@@ -6,7 +6,7 @@ function ProtectedRoute({ children }) {
     const { user, loading } = useAuth();
 
     if (loading) {
-        return <h2>Loading...</h2>;
+        return <div className="loading-container">Loading...</div>;
     }
 
     if (!user) {
