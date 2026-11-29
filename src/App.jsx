@@ -7,6 +7,8 @@ import BlogList from "./pages/BlogList";
 import AddBlog from "./pages/AddBlog";
 import EditBlog from "./pages/EditBlog";
 import ProtectedLayout from "./layouts/ProtectedLayout";
+import "./App.css";
+
 
 function App() {
 

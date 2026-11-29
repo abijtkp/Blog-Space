@@ -47,31 +47,62 @@ function AddBlog() {
     }
 
     return (
-        <div>
-            <h2>Add New Blog</h2>
+        <div className="add-blog-container">
 
-            {message && <p>{message}</p>}
+            <div className="add-blog-header">
+                <h1>Create a New Blog</h1>
+                <p>Share your thoughts and ideas with the world.</p>
+            </div>
 
-            {errorMessage && <p>{errorMessage}</p>}
+            <div className="add-blog-card">
 
-            <form onSubmit={handleSubmit}>
-                <input
-                    type="text"
-                    placeholder="Enter blog title"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                />
+                {message && (
+                    <p className="success-message">{message}</p>
+                )}
 
-                <textarea
-                    placeholder="Enter blog content"
-                    value={content}
-                    onChange={(e) => setContent(e.target.value)}
-                />
+                {errorMessage && (
+                    <p className="error-message">{errorMessage}</p>
+                )}
 
-                <button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? "Publishing..." : "Publish Blog"}
-                </button>
-            </form>
+                <form onSubmit={handleSubmit} className="add-blog-form">
+
+                    <div className="form-group">
+                        <label htmlFor="blog-title">Blog Title</label>
+
+                        <input
+                            id="blog-title"
+                            type="text"
+                            placeholder="Enter an interesting title"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="blog-content">Blog Content</label>
+
+                        <textarea
+                            id="blog-content"
+                            placeholder="Start writing your blog..."
+                            value={content}
+                            onChange={(e) => setContent(e.target.value)}
+                            required
+                            rows={10}
+                        />
+                    </div>
+
+                    <button
+                        type="submit"
+                        className="primary-btn publish-btn"
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting ? "Publishing..." : "Publish Blog"}
+                    </button>
+
+                </form>
+            </div>
+
         </div>
     );
 }

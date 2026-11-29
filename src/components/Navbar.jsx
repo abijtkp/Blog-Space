@@ -4,7 +4,6 @@ import { auth } from "../firebase/firebase";
 import { useAuth } from "../hooks/useAuth";
 
 function Navbar() {
-
     const { user } = useAuth();
 
     async function handleLogout() {
@@ -16,21 +15,29 @@ function Navbar() {
     }
 
     return (
-        <nav>
-            <h2>BlogSpace</h2>
+        <nav className="navbar">
 
-            <div>
+            <Link to="/home" className="navbar-brand">
+                BlogSpace
+            </Link>
+
+            <div className="navbar-links">
                 <Link to="/home">Home</Link>
                 <Link to="/blogs">Blogs</Link>
                 <Link to="/add-blog">Create Blog</Link>
             </div>
 
-            <div>
-                <span>{user?.email}</span>
-                <button onClick={handleLogout}>
+            <div className="navbar-actions">
+                <span className="user-email">{user?.email}</span>
+
+                <button
+                    className="logout-btn"
+                    onClick={handleLogout}
+                >
                     Logout
                 </button>
             </div>
+
         </nav>
     );
 }

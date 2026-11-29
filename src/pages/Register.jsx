@@ -1,52 +1,91 @@
+import { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/firebase";
-import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 
 function Register() {
-
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const navigate = useNavigate();
 
     async function handleRegister(e) {
         e.preventDefault();
+        setErrorMessage("");
+
+        if (isSubmitting) return;
+
+        setIsSubmitting(true);
 
         try {
-            const userCredential = await createUserWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
-
-            console.log("Registration successful:", userCredential.user);
-
+            await createUserWithEmailAndPassword(auth, email, password);
+            navigate("/home");
         } catch (error) {
+            setErrorMessage(error.message);
             console.log("Registration error:", error.message);
+        } finally {
+            setIsSubmitting(false);
         }
     }
 
     return (
-        <div>
-            <h2>Register</h2>
+        <div className="auth-container">
+            <div className="auth-card">
+                <Link to="/login" className="auth-brand">
+                    BlogSpace
+                </Link>
 
-            <form onSubmit={handleRegister}>
-                <input 
-                type="email"
-                placeholder="Enter email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)} 
-                />
+                <h1>Create Account</h1>
 
-                <input 
-                type="password"
-                placeholder="Enter password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)} 
-                />
+                <p className="auth-subtitle">
+                    Sign up to start sharing your ideas.
+                </p>
 
-                <button type="submit">
-                    Register
-                </button>
-            </form>
+                {errorMessage && (
+                    <p className="error-message">{errorMessage}</p>
+                )}
+
+                <form onSubmit={handleRegister} className="auth-form">
+                    <div className="form-group">
+                        <label htmlFor="email">Email Address</label>
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="Enter your email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="password">Password</label>
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="Create a password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
+
+                    <button
+                        type="submit"
+                        className="primary-btn auth-btn"
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting ? "Creating Account..." : "Register"}
+                    </button>
+                </form>
+
+                <p className="auth-footer">
+                    Already have an account?{" "}
+                    <Link to="/login">Login</Link>
+                </p>
+            </div>
         </div>
     );
 }

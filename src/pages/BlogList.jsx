@@ -73,30 +73,60 @@ function BlogList() {
 
 
     return (
-        <div>
-            <h2>Blog Listing</h2>
+        <div className="blog-list-container">
 
-            {message && <p>{message}</p>}
+            <div className="blog-list-header">
+                <h1>My Blogs</h1>
+                <p>Manage all your published blog posts.</p>
+            </div>
 
-            {errorMessage && <p>{errorMessage}</p>}
+            {message && (
+                <p className="success-message">{message}</p>
+            )}
+
+            {errorMessage && (
+                <p className="error-message">{errorMessage}</p>
+            )}
 
             {blogs.length === 0 ? (
-                <p>You haven't published any blogs yet.</p>
+                <div className="empty-state">
+                    <h2>No blogs yet</h2>
+                    <p>You haven't published any blogs yet.</p>
+
+                    <button
+                        className="primary-btn"
+                        onClick={() => navigate("/add-blog")}
+                    >
+                        + Create New Blog
+                    </button>
+                </div>
             ) : (
-                blogs.map((blog) => (
-                    <div key={blog.id}>
-                        <h3>{blog.title}</h3>
-                        <p>{blog.content}</p>
+                <div className="blog-list-grid">
+                    {blogs.map((blog) => (
+                        <div className="blog-list-card" key={blog.id}>
 
-                        <button onClick={() => navigate(`/edit-blog/${blog.id}`)}>
-                            Edit
-                        </button>
+                            <h2>{blog.title}</h2>
+                            <p>{blog.content}</p>
 
-                        <button onClick={() => handleDelete(blog.id)}>
-                            Delete
-                        </button>
-                    </div>
-                ))
+                            <div className="blog-card-actions">
+                                <button
+                                    className="edit-btn"
+                                    onClick={() => navigate(`/edit-blog/${blog.id}`)}
+                                >
+                                    Edit
+                                </button>
+
+                                <button
+                                    className="delete-btn"
+                                    onClick={() => handleDelete(blog.id)}
+                                >
+                                    Delete
+                                </button>
+                            </div>
+
+                        </div>
+                    ))}
+                </div>
             )}
 
         </div>

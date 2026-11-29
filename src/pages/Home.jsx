@@ -51,27 +51,41 @@ function Home() {
         <div className="home-container">
 
             <section className="welcome-section">
-                <h1>Welcome back!</h1>
-                <p>{user?.email}</p>
-                <p>Share your thoughts and ideas with the world.</p>
+                <div>
+                    <h1>Welcome back!</h1>
+                    <p>{user?.email}</p>
+                    <p>Share your thoughts and ideas with the world.</p>
+                </div>
 
-                <Link to="/add-blog">
-                    Add New Blog
+                <Link to="/add-blog" className="primary-btn">
+                    + Create New Blog
                 </Link>
             </section>
 
-            <p>Total Published Blogs: {blogs.length}</p>
-            {blogs.length === 0 ? (
-                <p>You haven't published any blogs yet.</p>
-            ) : (
-                blogs.slice(0, 3).map((blog) => (
-                    <div key={blog.id}>
-                        <Link to="/blogs">
-                            <h3>{blog.title}</h3>
-                        </Link>
+            <section className="dashboard-stats">
+                <div className="stat-card">
+                    <p>Total Published Blogs</p>
+                    <h2>{blogs.length}</h2>
+                </div>
+            </section>
+
+            <section className="recent-blogs">
+                <h2>Recent Blogs</h2>
+
+                {blogs.length === 0 ? (
+                    <p>You haven't published any blogs yet.</p>
+                ) : (
+                    <div className="recent-blogs-list">
+                        {blogs.slice(0, 3).map((blog) => (
+                            <div className="blog-card" key={blog.id}>
+                                <Link to="/blogs">
+                                    <h3>{blog.title}</h3>
+                                </Link>
+                            </div>
+                        ))}
                     </div>
-                ))
-            )}
+                )}
+            </section>
 
         </div>
     );
