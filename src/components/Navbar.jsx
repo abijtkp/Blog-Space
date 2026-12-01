@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase/firebase";
 import { useAuth } from "../hooks/useAuth";
@@ -22,9 +22,9 @@ function Navbar() {
             </Link>
 
             <div className="navbar-links">
-                <Link to="/home">Home</Link>
-                <Link to="/blogs">Blogs</Link>
-                <Link to="/add-blog">Create Blog</Link>
+                <NavLink to="/home">Home</NavLink>
+                <NavLink to="/blogs">Blogs</NavLink>
+                <NavLink to="/add-blog">Create</NavLink>
             </div>
 
             <div className="navbar-actions">

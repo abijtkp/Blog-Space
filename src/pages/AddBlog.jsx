@@ -28,6 +28,7 @@ function AddBlog() {
                 title: title,
                 content: content,
                 authorId: user.uid,
+                authorEmail: user.email,
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp()
             });

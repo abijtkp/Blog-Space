@@ -2,7 +2,7 @@ import { db } from "../firebase/firebase";
 import { useState, useEffect } from "react";
 import { useAuth } from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
-import { collection, getDocs, query, where, deleteDoc, doc } from "firebase/firestore";
+import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
 
 function BlogList() {
 
@@ -19,10 +19,7 @@ function BlogList() {
 
         async function fetchBlogs() {
             try {
-                const blogsQuery = query(
-                    collection(db, "blogs"),
-                    where("authorId", "==", user.uid)
-                );
+                const blogsQuery = collection(db, "blogs");
 
                 const querySnapshot = await getDocs(blogsQuery);
 
@@ -76,8 +73,8 @@ function BlogList() {
         <div className="blog-list-container">
 
             <div className="blog-list-header">
-                <h1>My Blogs</h1>
-                <p>Manage all your published blog posts.</p>
+                <h1>Explore Blogs</h1>
+                <p>Discover posts shared by our community</p>
             </div>
 
             {message && (
@@ -108,22 +105,31 @@ function BlogList() {
                             <h2>{blog.title}</h2>
                             <p>{blog.content}</p>
 
-                            <div className="blog-card-actions">
-                                <button
-                                    className="edit-btn"
-                                    onClick={() => navigate(`/edit-blog/${blog.id}`)}
-                                >
-                                    Edit
-                                </button>
-
-                                <button
-                                    className="delete-btn"
-                                    onClick={() => handleDelete(blog.id)}
-                                >
-                                    Delete
-                                </button>
+                            <div className="blog-author">
+                                <p>
+                                    Posted by: {blog.authorEmail || "Unknown author"}
+                                </p>
                             </div>
 
+                            {blog.authorId === user.uid && (
+                                <div className="blog-card-actions">
+
+                                    <button
+                                        className="edit-btn"
+                                        onClick={() => navigate(`/edit-blog/${blog.id}`)}
+                                    >
+                                        Edit
+                                    </button>
+
+                                    <button
+                                        className="delete-btn"
+                                        onClick={() => handleDelete(blog.id)}
+                                    >
+                                        Delete
+                                    </button>
+
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>

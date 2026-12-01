@@ -34,16 +34,41 @@
   
 }
 
+
 .navbar-links a {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-muted);
-  transition: color 0.2s ease;
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
 }
 
-.navbar-links a:hover {
-  color: var(--primary);
+.navbar-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
 }
+
+.navbar-links a.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.navbar-links a.active::after {
+    transform: scaleX(1);
+}
+
+.navbar-links a:hover:not(.active) {
+    color: var(--primary);
+}
+
 
 .navbar-actions {
   display: flex;
@@ -333,62 +358,102 @@
 /* Blog Cards */
 
 .blog-list-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
 }
 
 .blog-list-card {
-  padding: 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.blog-list-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.09);
 }
 
 .blog-list-card h2 {
-  margin-bottom: 14px;
-  font-size: 20px;
+    margin: 0 0 14px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text);
 }
 
 .blog-list-card > p {
-  color: var(--text-muted);
-  line-height: 1.7;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
+/* Author Information */
+
+.blog-author {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.blog-author p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Card Actions */
+
 .blog-card-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
 }
 
 .edit-btn,
 .delete-btn {
-  padding: 9px 18px;
-  border-radius: 8px;
-  font-weight: 600;
-  border: 1px solid transparent;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
 .edit-btn {
-  background: var(--primary-light);
-  color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .delete-btn {
-  background: #fef2f2;
-  color: var(--danger);
+    background: #fef2f2;
+    color: var(--danger);
 }
 
 .edit-btn:hover {
-  background: #dbeafe;
+    background: #dbeafe;
+    transform: translateY(-2px);
 }
 
 .delete-btn:hover {
-  background: #fee2e2;
+    background: #fee2e2;
+    transform: translateY(-2px);
 }
+
 
 /* Feedback Messages */
 
