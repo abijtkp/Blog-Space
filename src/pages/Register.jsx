@@ -3,6 +3,11 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/firebase";
 import { useNavigate, Link } from "react-router-dom";
 
+import {
+    validateEmail,
+    validatePassword
+} from "../utils/Validations";
+
 function Register() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -11,16 +16,32 @@ function Register() {
 
     const navigate = useNavigate();
 
+    const [showPassword, setShowPassword] = useState(false);
+
     async function handleRegister(e) {
         e.preventDefault();
         setErrorMessage("");
 
         if (isSubmitting) return;
 
+        const emailError = validateEmail(email);
+
+        if (emailError) {
+            setErrorMessage(emailError);
+            return;
+        }
+
+        const passwordError = validatePassword(password);
+
+        if (passwordError) {
+            setErrorMessage(passwordError);
+            return;
+        }
+
         setIsSubmitting(true);
 
         try {
-            await createUserWithEmailAndPassword(auth, email, password);
+            await createUserWithEmailAndPassword(auth, email.trim(), password);
             navigate("/home");
         } catch (error) {
             setErrorMessage(error.message);
@@ -29,6 +50,8 @@ function Register() {
             setIsSubmitting(false);
         }
     }
+
+    
 
     return (
         <div className="auth-container">
@@ -62,14 +85,25 @@ function Register() {
 
                     <div className="form-group">
                         <label htmlFor="password">Password</label>
-                        <input
-                            id="password"
-                            type="password"
-                            placeholder="Create a password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
+
+                        <div className="password-wrapper">
+                            <input
+                                id="password"
+                                type={showPassword ? "text" : "password"}
+                                placeholder="Create a password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                className="password-toggle"
+                                onClick={() => setShowPassword(!showPassword)}
+                            >
+                                {showPassword ? "Hide" : "Show"}
+                            </button>
+                        </div>
                     </div>
 
                     <button

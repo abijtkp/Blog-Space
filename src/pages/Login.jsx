@@ -1,7 +1,13 @@
 import { useState } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword} from "firebase/auth";
 import { auth } from "../firebase/firebase";
 import { useNavigate, Link } from "react-router-dom";
+
+import {
+    validateEmail,
+    validateLoginPassword
+} from "../utils/Validations";
+
 
 function Login() {
 
@@ -12,18 +18,34 @@ function Login() {
 
     const navigate = useNavigate();
 
+    const [showPassword, setShowPassword] = useState(false);
+
     async function handleLogin(e) {
         e.preventDefault();
         setErrorMessage("");
 
         if (isSubmitting) return;
 
+        const emailError = validateEmail(email);
+
+        if (emailError) {
+            setErrorMessage(emailError);
+            return;
+        }
+
+        const passwordError = validateLoginPassword(password);
+
+        if (passwordError) {
+            setErrorMessage(passwordError);
+            return;
+        }
+
         setIsSubmitting(true);
 
         try {
             await signInWithEmailAndPassword(
                 auth,
-                email,
+                email.trim(),
                 password
             );
 
@@ -73,14 +95,24 @@ function Login() {
                     <div className="form-group">
                         <label htmlFor="password">Password</label>
 
-                        <input
-                            id="password"
-                            type="password"
-                            placeholder="Enter your password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
+                        <div className="password-wrapper">
+                            <input
+                                id="password"
+                                type={showPassword ? "text" : "password"}
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                className="password-toggle"
+                                onClick={() => setShowPassword(!showPassword)}
+                            >
+                                {showPassword ? "Hide" : "Show"}
+                            </button>
+                        </div>
                     </div>
 
                     <button
